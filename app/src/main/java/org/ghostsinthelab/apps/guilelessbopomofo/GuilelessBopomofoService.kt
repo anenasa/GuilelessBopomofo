@@ -231,11 +231,7 @@ class GuilelessBopomofoService : InputMethodService(), ImeHost, SharedPreference
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
 
         // set Back key disposition
-        backDisposition = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            BACK_DISPOSITION_ADJUST_NOTHING
-        } else {
-            BACK_DISPOSITION_DEFAULT
-        }
+        backDisposition = BACK_DISPOSITION_DEFAULT
 
         sharedPreferences = appSharedPreferences
         sharedPreferences.registerOnSharedPreferenceChangeListener(this)
